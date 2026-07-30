@@ -1,51 +1,67 @@
-// Aguarda o HTML carregar completamente antes de rodar o script
-document.addEventListener("DOMContentLoaded", () => {
-    console.log("🍇 O vinhedo digital da Uva Niágara está pronto!");
+document.addEventListener('DOMContentLoaded', () => {
 
-    // 1. Contador de Uvas Esmagadas (Mini-game/Interação)
-    inicializarContadorUvas();
+    // 1. Rolagem Suave (Smooth Scroll) para links de navegação
+    const navLinks = document.querySelectorAll('nav a, .hero-content a');
 
-    // 2. Efeito de Animação na Logo do Menu
-    configurarEfeitoLogo();
-});
-
-/**
- * Função para criar uma brincadeira de esmagar uvas na página
- */
-function inicializarContadorUvas() {
-    let Cliques = 0;
-    const botaoHero = document.querySelector(".btn");
-
-    if (botaoHero) {
-        botaoHero.addEventListener("click", (e) => {
-            // Se você quiser que o botão mude de comportamento e vire um contador:
-            // e.preventDefault(); // Descomente esta linha se não quiser que o botão role a página
+    navLinks.forEach(link => {
+        link.addEventListener('click', (event) => {
+            const targetId = link.getAttribute('href');
             
-            Cliques++;
-            console.log(`Você colheu/esmagou ${Cliques} uvas Niágara! 🍇`);
-            
-            // Cria um efeito visual temporário de emoji subindo
-            criarEmojiFlutuante("🍇", e.clientX, e.clientY);
+            if (targetId.startsWith('#')) {
+                event.preventDefault();
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            }
+        });
+    });
+
+    // 2. Validação e Feedback do Formulário de Newsletter
+    const form = document.getElementById('newsletter-form');
+    const emailInput = document.getElementById('email-input');
+    const feedbackMsg = document.getElementById('feedback-msg');
+
+    if (form) {
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const email = emailInput.value.trim();
+
+            if (email !== '') {
+                feedbackMsg.textContent = 'Obrigado por se subscrever! Enviámos um e-mail de confirmação.';
+                feedbackMsg.className = 'feedback-success';
+
+                emailInput.value = '';
+
+                setTimeout(() => {
+                    feedbackMsg.className = 'feedback-hidden';
+                }, 5000);
+            }
         });
     }
-}
 
-/**
- * Faz um emoji flutuar na tela onde o usuário clicou
- */
-function criarEmojiFlutuante(emoji, x, y) {
-    const elemento = document.createElement("span");
-    elemento.innerText = emoji;
-    elemento.style.position = "fixed";
-    elemento.style.left = `${x}px`;
-    elemento.style.top = `${y}px`;
-    elemento.style.fontSize = "2rem";
-    elemento.style.pointerEvents = "none";
-    elemento.style.transition = "transform 1s ease-out, opacity 1s ease-out";
-    elemento.style.zIndex = "9999";
+    // 3. Animação de entrada (Fade-in e Slide) ao fazer scroll
+    const animatedElements = document.querySelectorAll('.card, .section-img');
 
-    document.body.appendChild(elemento);
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    }, { threshold: 0.15 });
 
-    // Pequena animação de subida e sumiço
-    setTimeout(() => {
-        elemento.style.transform = "translateY(-50px)
+    animatedElements.forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(25px)';
+        el.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+        
+        observer.observe(el);
+    });
+});

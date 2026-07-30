@@ -1,38 +1,123 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-PT">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Uva Niágara | Meu Espaço</title>
+    <title>Uva Niágara - Sabor e Tradição</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
     <header>
-        <div class="logo">🍇 Niágara Space</div>
+        <div class="logo">Uva <span>Niágara</span></div>
         <nav>
-            <a href="#sobre">Sobre</a>
-            <a href="#projetos">Projetos</a>
-            <a href="#contato">Contato</a>
+            <ul>
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#variedades">Variedades</a></li>
+                <li><a href="#beneficios">Benefícios</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
         </nav>
     </header>
 
-    <section class="hero">
+    <section id="inicio" class="hero">
         <div class="hero-content">
-            <h1>Bem-vindo ao meu projeto Uva Niágara</h1>
-            <p>Um espaço digital inspirado na doçura, frescor e tonalidades da uva mais querida do Brasil.</p>
-            <a href="#projetos" class="btn">Explorar Projetos</a>
+            <h1>Descubra o Sabor Único da Uva Niágara</h1>
+            <p>Uma das castas mais populares, reconhecida pelo seu aroma inconfundível e doçura natural.</p>
+            <a href="#sobre" class="btn">Saber Mais</a>
         </div>
     </section>
 
-    <section id="sobre" class="about">
-        <h2>Sobre o Projeto</h2>
-        <p>Assim como a Uva Niágara se destaca pelo seu aroma marcante e sabor inconfundível, este site foi feito para destacar ideias criativas, códigos limpos e um design visualmente rústico e moderno.</p>
+    <section id="sobre" class="container">
+        <h2>Sobre a Uva Niágara</h2>
+        <div class="grid-2">
+            <div class="text-block">
+                <p>A <strong>Uva Niágara</strong> é uma variedade de uva de mesa originária dos Estados Unidos, resultante do cruzamento entre a <em>Concord</em> e a <em>Cassady</em>.</p>
+                <p>É amplamente cultivada e apreciada pelo seu sabor rústico, aroma intenso e polpa sumarenta. É consumida maioritariamente em fresco, mas também é muito utilizada na produção de sumos e vinhos artesanais.</p>
+                <div class="card-highlight">
+                    <h3>Factos Rápidos</h3>
+                    <ul>
+                        <li><strong>Origem:</strong> Estados Unidos (Século XIX)</li>
+                        <li><strong>Uso Principal:</strong> Consumo fresco, sumos e geleias</li>
+                        <li><strong>Sabor:</strong> Doce com aroma marcante e característico</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="image-block">
+                <img src="https://images.unsplash.com/photo-1596368708356-6e1e1025ee73?q=80&w=800" alt="Cacho de uvas frescas na videira" class="section-img">
+            </div>
+        </div>
+    </section>
+
+    <section id="variedades" class="bg-light">
+        <div class="container">
+            <h2>Variedades Principais</h2>
+            <div class="cards-grid">
+                
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1537640538966-79f369143f8f?q=80&w=600" alt="Uva Niágara Branca" class="card-img">
+                    <div class="card-body">
+                        <h3>Niágara Branca</h3>
+                        <p>A variedade original. Apresenta bagos de cor verde-amarelada quando maduros, casca fina e um aroma muito característico e adocicado.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1596368708356-6e1e1025ee73?q=80&w=600" alt="Uva Niágara Rosada" class="card-img">
+                    <div class="card-body">
+                        <h3>Niágara Rosada</h3>
+                        <p>Uma mutação genética natural da Niágara Branca. Possui uma tonalidade rosada a avermelhada, mantendo o mesmo sabor e aroma marcantes da original.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="beneficios" class="container">
+        <h2>Benefícios para a Saúde</h2>
+        <div class="grid-2 benefits-wrapper">
+            <div class="image-block">
+                <img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?q=80&w=800" alt="Vinha de uvas ao pôr do sol" class="section-img">
+            </div>
+            <div class="benefits-list">
+                <div class="benefit-item">
+                    <h4>🍇 Rica em Antioxidantes</h4>
+                    <p>Ajuda a combater os radicais livres e previne o envelhecimento precoce das células.</p>
+                </div>
+                <div class="benefit-item">
+                    <h4>❤️ Saúde Cardiovascular</h4>
+                    <p>Contém compostos que auxiliam na circulação sanguínea e na manutenção da pressão arterial.</p>
+                </div>
+                <div class="benefit-item">
+                    <h4>⚡ Fonte de Vitaminas</h4>
+                    <p>Rica em Vitamina C, Vitamina K e minerais essenciais como o potássio.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto" class="bg-dark">
+        <div class="container text-center">
+            <h2>Quer saber mais sobre o cultivo?</h2>
+            <p>Deixe o seu e-mail para receber o nosso guia de cultivo e receitas exclusivas.</p>
+            
+            <form id="newsletter-form" class="newsletter-form">
+                <input type="email" id="email-input" placeholder="O seu melhor e-mail" required>
+                <button type="submit" class="btn">Subscrever</button>
+            </form>
+            <p id="feedback-msg" class="feedback-hidden"></p>
+        </div>
     </section>
 
     <footer>
-        <p>Desenvolvido com 💜 por você no GitHub</p>
+        <p>&copy; 2026 Uva Niágara - Todos os direitos reservados.</p>
     </footer>
 
+    <script src="script.js"></script>
 </body>
 </html>
